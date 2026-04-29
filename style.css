@@ -1,18 +1,32 @@
-.msg {
-    border: 1px solid 
-#ddd;
+@mixin .msgmsg($col:#888) {
+    border: 1px solid #ddd;
     border-radius: 5px;
-    background: 
-#888;
+    background: $col;
     font-size: 1rem;
-    color: 
-white;
+    color: white;
     padding: 1rem 1.25rem;
     margin: 1em 0;
     display: inline-block;
     cursor: pointer;
+
+    &:hover{
+        background: #555;
+    }
+
+    .msg h1 {
+    margin: 0 0 0.2em 0;
+    font-size: 2.5em;
+    }
   }
   
-  .msg h1 {
-    margin: 0 0 0.2em 0;
-  }
+
+.msg {
+    @include msg;
+
+    &-info {
+        background: #33a2a2;
+        &:hover {
+            background: #1a5353;
+        }
+    }
+}  
